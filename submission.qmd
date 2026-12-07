@@ -1,0 +1,616 @@
+---
+title: "QML 2026 Data analysis report"
+author: "GROUP 8"
+date: 04/12/2026
+format:
+  html: default
+  pdf: default
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+|  |  |
+|---------------------------|---------------------------------------------|
+| Group Project title | A Secondary Analysis of an Existing Dataset: 'Covariation of Stop consonant VOT in American English'. |
+| Group members | B217856, B312715, B312771, B250318 |
+
+## Background
+
+```{r}
+#|label: setup
+
+library(tidyverse)
+library(dplyr)
+library(knitr)
+theme_set(theme_light())
+library(brms)
+library(tidybayes)
+library(posterior)
+library(ggdist)
+library(bayesplot)
+```
+
+Plosives are produced through the complete obstruction of airflow in the vocal tract followed by a release of the closure (Giegerich, 1992). In General American English (GA), the six word-initial plosives are /p, t, k, b, d, g/. When split by voicing, the voiced plosives are /b, d ,g/ and the unvoiced plosives are /p, t, k/. When split by Place of Articulation, /p, b/ are bilabial, /t, d/ are alveolar and /k, g/ are velar (MacKay, 2023). Consequently, voice onset time (VOT) measures the time between the release of a plosive consonant and the vocal folds beginning to vibrate upon realisation of the following sound. Lisker and Abramson (1964) establish that VOT is an important measure for separating phonemic categories cross-linguistically. They identify three broad categories: negative VOT, where voicing begins before the release of the plosive, so the vocal fold vibrates during closure; short lag VOT, where voicing occurs shortly after release; and long lag VOT, where there is a longer delay before voicing. In GA, voiceless word-initial plosives /p, t, k/ are typically realised with long lag VOT when occurring in stressed syllables whereas voiced plosives /b, d, g/ generally demonstrate shorter VOT. This can be attributed to how the voiceless plosives /p, t, k/ are typically aspirated in stressed word-initial positions (Giegerich, 1992) while /b, d, g/ are typically unaspirated (Chen, Liu & Yeh, 2023). However, voiced plosives are not always realised with continuous vocal fold vibration throughout closure, so we should note that the distinction between voiced and voiceless stops may not be represented exclusively by the presence or absence of voicing, but also by differences in VOT (Abramson & Whalen, 2017).
+
+In addition to voicing and aspiration, other factors also influence VOT. Linguistically, this includes the Place of Articulation and the following vowel. Cho and Ladefoged (1999), corroborating with Lisker and Abramson (1964), show that cross-linguistically, VOT exhibits the following patterns in relation to Place of Articulation: firstly that VOT increases as the closure moves further back; secondly that VOT increases as contact area increases; and thirdly that VOT shortens as the speed of the articulator increases. Nearey and Rochet (1994) found that /i/ produced the longest VOT for /t/ and /k/ while /u/ produced the longest VOT for /p/. However, they also observed that this trend was not consistent across speakers due to relations with other factors such as tenseness. Weismer (1979) investigated the effects of vowel tenseness and final-consonant voicing on VOT of word-initial consonants and found that VOT was longer with tense vowels than lax vowels regardless of the voicing of the final consonant. Yet, Weismer also found that this difference was small, which suggests that other phonetic factors such as aspiration or Place of Articulation have a bigger influence on VOT.
+
+Chodroff and Wilson (2017) investigates how individual speakers differ in their realisation of VOT in word-initial American English plosives. They examined the plosives to be /pʰ, tʰ, kʰ, b, d, g/, where /pʰ, tʰ, kʰ/ were identified to be aspirated. Two different data sets were used, including isolated consonant-vowel-consonant (CVC) syllables and an extensive multi-speaker corpus of connected read speech. The researchers found strong correlations between VOT values across different consonant categories: for example, speakers who produced longer VOT for aspirated /pʰ/ also produced relatively long VOT for aspirated /kʰ/, with the correlation coefficient exceeding 0.80. From a frequentist approach, this suggests that speakers maintain relatively consistent articulatory patterns in the production of speech, as opposed to speaker-specific variation being random or independent occurrences. However, based on the findings of Chodroff and Wilson (2017), a secondary investigation of factors contributing to individual differences in VOT is valuable and viable. Particularly, examining the interaction between voicing and Place of Articulation could enable us to establish whether the Place of Articulation influences voiced and voiceless plosives differently. While Chodroff and Wilson (2017) used a frequentist statistical approach to investigate speaker-specific variation in VOT, we aim to reanalyse their data using a Bayesian framework and focusing on the data set as a whole - not specific to individual speakers. Bayesian methods estimate posterior distributions and allow researchers to evaluate the plausibility of different parameters given the observed data (Vasishth et al., 2018). Although frequentist models can account for individual speaker variation, Bayesian models can quantify uncertainty surrounding population-level estimates. Bayesian methods also allow researchers to examine effects through credible intervals, which enables more emphasis to be placed on the influence of phonetic factors, rather than relying primarily on whether they reach an arbitrary threshold of statistical significance (Vasishth et al., 2018). A Bayesian framework also allows for the incorporation of prior distributions, which is relevant for extending Chodroff and Wilson’s (2017) research to accommodate additional relationships, such as the interactions between voicing and Place of Articulation. Ultimately, adopting a Bayesian approach will help establish if the relationships identified in Chodroff and Wilson’s (2017) original study remains evident while allowing for deeper relationships to be examined.
+
+### Research Questions/Hypotheses
+
+When differing by Voicing, how does Place of Articulation affect voice onset time for word-intial plosives in American English? Based on the findings of the original paper and the background research, we can hypothesis that:
+
+H1: Bilabial word-initial plosives will have shorter VOT and that VOT will increase as the Place of Articulation moves backwards in the mouth from bilabial, alveolar to velar.
+
+H2: Voiceless word-initial plosives will have longer VOT than voiced.
+
+It should be noted that research shows that there are various other factors impacting the VOT, however this study will focus only on the affect of Place of Articulation and Voicing.
+
+## Methods
+
+Chodroff & Wilson (2017) collected the data through a controlled speech-production experiment, in which, 24 (11 female and 13 male) students from Johns Hopkins University took part. All participants were native speakers of American English. They either received 10\$ or partial course credit. Each participant was asked to pronounce a series of CVC syllables (consonant-vowel-consonant). The experiment included 6 different initial stop consonants and 10 different vowels, while the final consonant was always a voiceless coronal stop. The experiment was divided into 5 blocks. Each syllable appeared once in every block, and the stimuli were randomised using PsycoPy software, resulting into a maximum of 50 tokens per consonant and participant (45 for \[tʰ\] ). To ensure that the participants pronounced the vowels correctly and had the desired intonation, each stimulus was displayed alongside a rhyming reference word. The participant’s speech was recorded in a sound-attenuated booth using a microphone and a digital recorder. After collecting the recordings, the researchers used the Penn Phonetics Lab Forced Aligner to perform the initial segmentation of the data collected. And, the researchers manually identified the Voice Onset Time (VOT) of all word-initial stop consonants using a waveform and spectrogram displays in Praat. Finally, they also measured vowel duration to use it as an indicator of local speaking rate. In total. 6,776 speech tokens were analysed, while 68 additional tokens were excluded due to pronunciation errors.
+
+### Open Research statement
+
+The Research Compendium of the original study (including data and code) is available at <https://osf.io/k6djr/overview>. The Compendium is structured thus: the repository links the final analysis paper of the study, it contains a Praat script (`cueAnalysis_engCVC.praat`) used to extract VOT, vowel duration, and F0 measurements from an American English CVC corpus. It also includes the resulting acoustic data set in text file format (`cueAnalysis_engCVC.txt`) and documentation describing the variables and participants in the README and speaker list files. The repository also contains R scripts (`engcvc.R` and `mixer6_vot.R`) and RData files used to process data, conduct statistical analysis and visualisation - hence allowing the analyses to be reproduced.
+
+The Research Compendium of our study is available at <https://github.com/lachl404/QML2026-SUBMISSION/tree/main>. It contains a Quarto document (`submission.qmd`) with the R code necessary to run the analysis and the data from the original project (`eng.cvc1`). It also contains `vot_data.csv` that we created to aid with reproducibility. A PDF can also be found for readability purposes. Additionally there is a cache file for the regression model's code (`data_bm_cache`). The Quarto document allows the analysis to be reproduced in a step-by-step manner.
+
+
+## Data
+
+In order to be able to work with this data, all data objects had to first be loaded in .RData format (from `eng_cvc.RData`, which can be found in the previously linked repository) into the global environments tab of R studio directly from the repository file. Next the complete complied tabular data (`eng.cvc1`) was selected and was downloaded onto the laptop. To do this, the RData was converted into a csv file named `vot_data` using the the `write.csv()` function.
+
+
+### Read and process the data
+
+```{r}
+#| label: read data
+
+data <- read_csv("./data/vot_data.csv")
+```
+
+Table 1 shows a preview of the date (note that various unnecessary columns, such as the numerous `binX`, have been removed from the preview).
+
+```{r}
+#|label: data preview
+
+data |>
+select(subj, trial, word, phon, body, vot_ms, peak, voice, height, vowel_height, vowel_tense, gender) |>
+head(10) |>
+knitr::kable(caption = "Data preview")
+```
+
+In this data set the relevant columns to our study will be the `phon`, `vot_ms` and `voice` columns. The `phon` column is a character column that details which specific phoneme is being focused on. For this project there are only plosive sounds, which make up the columns 6 levels; /b, d, g, k, p, t/. The `vot_ms` column is a continuous numerical column that tells us the voice onset time of each utterance, measured in milliseconds. Finally, the `voice` column is a character column that tells us the voicing of the phoneme. It has 2 variants; `vcd` (voiced) and `vcl` (voiceless).
+
+Table 2 shows a preview of the data, including just the relevant columns.
+
+```{r}
+#|label: specific data preview
+
+data |>
+select(phon, voice, vot_ms) |>
+head(10) |>
+knitr::kable(caption = "Specific data preview")
+```
+
+Since this analysis will consider Place of Articulation, a new column (`poa`) has been created to display this: the plosives are either bilabial, alveolar or velar.
+
+```{r}
+#|label: mutate new column 
+
+data <- data |>
+  mutate(
+    poa = case_when(
+      phon %in% c("P", "B") ~ "bilabial",
+      phon %in% c("T", "D") ~ "alveolar",
+      phon %in% c("K", "G") ~ "velar")
+  )
+```
+
+Table 3 displays the data featuring this new column.
+
+```{r}
+#|label: updated data preview
+
+data |>
+select(phon, poa, voice, vot_ms) |>
+head(10) |>
+knitr::kable(caption = "Updated data preview")
+```
+
+### Descriptive statistics
+
+**Counting Observations**
+
+First we checked to see what phones had data been recorded for and how many tokens were recorded for each.
+
+```{r}
+#|label: counting phones
+
+data |>
+  count(phon, sort = TRUE)
+```
+
+Then we checked how many tokens were observed for each voiced and voiceless phonemes.
+
+```{r}
+#|label: counting observations
+
+data |> 
+  count(voice, sort = TRUE)
+```
+
+Next we checked the amount of tokens observed for each Place of Articulation per voicing.
+
+```{r}
+#|label: counting observations
+
+data |> 
+  count(poa,voice, sort = TRUE)
+```
+
+**Summary Measures**
+
+We first calculated the summary measures of the VOT for each plosive phoneme being analysed.
+
+```{r}
+#|label: summary measures of VOT by phone
+
+data |>
+  group_by(phon) |>
+  summarise(
+    mean_vot= round(mean(vot_ms,na.rm = TRUE), digit = 3),
+    median_vot= round(median(vot_ms ,na.rm = TRUE), digit = 3),
+    sd_vot= round(sd(vot_ms, na.rm = TRUE), digit = 3),
+    max_vot= round(max(vot_ms, na.rm = TRUE), digit = 3),
+    min_vot= round(min(vot_ms, na.rm = TRUE), digit = 3)
+  )
+```
+
+Then we calculated the summary measures of VOT for each Place of Articulation.
+
+```{r}
+#|label: summary measures of VOT by poa
+
+data |>
+  group_by(poa) |>
+  summarise(
+    mean_vot= round(mean(vot_ms,na.rm = TRUE), digit = 3),
+    median_vot= round(median(vot_ms ,na.rm = TRUE), digit = 3),
+    sd_vot= round(sd(vot_ms, na.rm = TRUE), digit = 3),
+    max_vot= round(max(vot_ms, na.rm = TRUE), digit = 3),
+    min_vot= round(min(vot_ms, na.rm = TRUE), digit = 3)
+  )
+```
+
+And we then did the same for the VOT of both voiced and voiceless phonemes.
+
+```{r}
+#|label: summary measures of VOT by voice
+
+data |>
+  group_by(voice) |>
+  summarise(
+    mean_vot= round(mean(vot_ms,na.rm = TRUE), digit = 3),
+    median_vot= round(median(vot_ms ,na.rm = TRUE), digit = 3),
+    sd_vot= round(sd(vot_ms, na.rm = TRUE), digit = 3),
+    max_vot= round(max(vot_ms, na.rm = TRUE), digit = 3),
+    min_vot= round(min(vot_ms, na.rm = TRUE), digit = 3)
+  )
+```
+
+Then finally we calculated the summary measures of VOT for each Place of Articulation by Voicing, as shown in Table 4.
+
+```{r}
+#|label: summary measures of VOT by voice and poa
+data |>
+  group_by(voice, poa) |>
+  summarise(
+    mean_vot= round(mean(vot_ms,na.rm = TRUE), digit = 3),
+    median_vot= round(median(vot_ms ,na.rm = TRUE), digit = 3),
+    sd_vot= round(sd(vot_ms, na.rm = TRUE), digit = 3),
+    max_vot= round(max(vot_ms, na.rm = TRUE), digit = 3),
+    min_vot= round(min(vot_ms, na.rm = TRUE), digit = 3)
+  )|>
+  knitr::kable(caption = "Summary measures of VOT by voice and poa")
+```
+
+**Summary Plots**
+
+```{r fig.cap = "Density plot for overall vot"}
+#|label: density plot for overall vot
+
+data |>
+  ggplot(aes(vot_ms))+
+  geom_density()+
+  geom_rug(alpha = 0.05) +
+   labs(
+    title = "Overall VOT Density",
+    x = "VOT (ms)"
+  )
+```
+
+
+Figure 1. Shows the left-skewed density of Voice Onset Time in milliseconds across all speakers and all utterances collected in the research, regardless of Place of Articulation or Voicing. The density is high around 20ms, although there is another smaller peak at around 90ms.
+
+```{r fig.cap = "Density plot of vot by poa"}
+#|label: density plot of vot by poa
+
+data |>
+  ggplot(aes(vot_ms, colour= poa))+
+  geom_density()+
+  geom_rug(alpha = 0.05) +
+   labs(
+    title = "VOT Density by Place of Articulation",
+    x = "VOT (ms)",
+    colour = "Place of Articulation"
+  )
+```
+
+
+Figure 2. Shows the left-skewed density of Voice Onset Time in milliseconds across all speakers for each Place of Articulation of the plosive phonemes collected in the research, regardless of Voicing. It is seen that bilabial phonemes have the highest density around 12.5ms, alveolars at 20ms and velars at 25ms. Though they each have a smaller second density peak at around 87.5ms, 110ms and 90ms respectively. There appears to be a relatively stable increasing in VOT from bilabial to alveolar to velar in the first peak, however at the second velar phonemes seem to have the longest VOT's.
+
+```{r fig.cap = "Density plot for vot by voice"}
+#|label: density plot for vot by voice
+
+data |>
+  ggplot(aes(vot_ms, colour= voice))+
+  geom_density()+
+  geom_rug(alpha = 0.05) +
+   labs(
+    title = "VOT Density by Voicing",
+    x = "VOT (ms)",
+    colour = "Voicing"
+  )
+```
+
+
+Figure 3. Shows the density of Voice Onset Time in milliseconds across all speakers by Voicing of the plosive phonemes collected in the research, regardless Place of Articulation. Here it is seen that voiced phonemes have a density peak at around 12.5ms and voiceless phonemes at 87.5ms. These two peaks resemble those of the previous graphs, suggesting that the density split of VOT is caused by Voicing.
+
+```{r fig.cap = "Covariation jitter plot with violin of vot"}
+#|label: covariation jitter/ violin plot of vot
+
+data |>
+  ggplot(aes(x = poa, y = vot_ms, fill = voice)) +
+  geom_violin(alpha = 0.6, position = position_dodge(width = 0.8)) +
+  geom_jitter(aes(color = voice, alpha = 0.03),
+              position = position_jitterdodge(jitter.width = 0.2, dodge.width = 0.8),
+              alpha = 0.1, size = 1.5) +
+  labs(
+    title = "VOT Distribution by Place of Articulation and Voicing",
+       x = "Place of Articulation", 
+    y = "Voice Onset Time (ms)") +
+  theme_minimal()
+```
+
+
+Figure 4. Shows again the distribution of Voice Onset Time (ms) for each Place of Articulation by Voicing, this time also including individual measurement points.
+
+## Regression modelling
+
+We will fit a Gaussian Regression Model with the following formula:
+
+$$
+\begin{aligned}
+\text{VOT} & \sim Gaussian(\mu, \sigma)\\
+\mu & = \beta_0 + \beta_1 \cdot poa + \beta_2 \cdot voice
+\end{aligned}
+$$
+
+However, as we cannot include categorical variables in the formula directly, we dummy-code the treatment contrasts, and assume that `vcd`($ph_{VD}$) and `alveolar` ($poa_{AL}$) are the reference levels.
+
+| `poa`                    | $$poa_{BI}$$ | $$poa_{VE}$$ | $$ph_{VL}$$ |
+|--------------------------|--------------|--------------|-------------|
+| `alveolar` = `voiced`    | 0            | 0            | 0           |
+| `alveolar` = `voiceless` | 0            | 0            | 1           |
+| `bilabial` = `voiced`    | 1            | 0            | 0           |
+| `bilabial` = `voiceless` | 1            | 0            | 1           |
+| `velar` = `voiced`       | 0            | 1            | 0           |
+| `velar` = `voiceless`    | 0            | 1            | 1           |
+
+
+We are also interested in the interaction of voicing and Place of Articulation and whether this affects observed VOT. As we observed that mean VOT increases depending on `poa` from bilabial, alveolar to velar, we would like to investigate whether this shows a relationship with voicing as individual items vary.
+
+So we included two interaction coefficients $\beta_4$ (\[p\]) and
+$\beta_5$ (\[k\]) in our formula. \[d\] is absent from the interaction
+because it is the reference level similarly \[t\] is absent because it
+shares place of articulation with the reference level:
+
+$$
+\begin{aligned}
+\text{VOT}_i &\sim Gaussian(\mu_i, \sigma) \\
+\mu_i={}&\beta_0+\beta_1 \cdot poa_{BI_i}+\beta_2 \cdot poa_{VE_i}\\
+&+\beta_3 \cdot ph_{VL_i}\\
+&+\beta_4 \cdot poa_{BI_i}\cdot ph_{VL_i}\\
+&+\beta_5 \cdot poa_{VE_i}\cdot ph_{VL_i}
+\end{aligned}
+$$
+
+Now we can fit the model. 
+
+```{r}
+#|label: fit model 
+
+data_bm <- brm(
+vot_ms ~ poa + voice + poa:voice,
+data = data,
+family = gaussian,
+cores = 4,
+seed = 17943,
+file = "./cache/data_bm_cache"
+)
+```
+
+We can then complete a posterior predictor check to asses the adequacy of our models fit. 
+
+```{r fig.cap = "Posterior predictor check plot"}
+#|label: posterior predictor check
+
+pp_check(data_bm)
+```
+
+In Figure 5, we can see that the model has generally fit the observed data well. It displays the bimodal structure of the distribution, showing the distinction between voiced and voiceless phonemes. However, a limitation of this model is that it underestimates the concentration of observations at low VOT values and has not replicated the large difference of peak heights between voiced and voiceless sounds.
+
+```{r fig.cap = "Posterior density and trace plots of the data_bm model"}
+#|label: plot model 
+
+plot(data_bm, combo = c("dens", "trace"))
+```
+
+Figure 7 shows the posterior density and trace plots of the Bayesian model (data_bm). The density plots show the posterior distributions of the model parameters, while the trace plots illustrate the sampling behavior across the four Markov chains over 1,000 iterations. These plots help asses parameter uncertainty and the convergence and mixing of the chains.
+
+```{r fig.cap = "MCMC traceplot of model data_bm"}
+#|label: mcmc traceplot
+
+mcmc_trace(data_bm, regex_pars = "^b_|sigma")
+```
+
+
+```{r}
+#|label: model summary
+
+summary(data_bm)
+```
+The $\hat{R}$ values in the summary are all `1.00` which indicate that the MCMC chains have converged correctly. Similarly, the `Bulk_ESS` and `Tail_ESS` effective sample sizes and the trace plots in Figure 7 and 8 show that the chains have mixed correctly. This helps ensure the model ran correctly.
+
+In the model summary, the intercept represents the estimated mean VOT of voiced alveolar plosives ([d]) at approximately 20.63ms with a 95% credible interval of [19.51, 21.72]. The `poabilabial` row represents the difference between bilabial and alveolar plosives when they are both voiced, more specifically it compares [b] and [d]. The negative value of -6.82ms for `poabilabial` suggests voiced bilabial plosives have a shorter estimated mean VOT than voiced alveolar plosives. The 95% credible interval [-8.34, -5.25] lies below zero which align with our expectations. `poavelar` represents the difference between velar and alveolar plosives when they are voiced, comparing [g] and [d]. The estimated difference is 7.01ms suggesting that [g] has a longer mean VOT. The 95% credible interval is [5.40, 8.54]. This supports our hypothesis that VOT increases as Place of Articulation moves to the rear of the mouth, however this only applies to voiced plosives as our interaction coefficients will help us understand if voiceless plosives behave differently. The `voicevcl` coefficient represents the difference between voiceless alveolar plosives ([t]) and voiced alveolar plosives ([d]). The difference is 77.83ms with a 95% credible interval of [76.21, 79.42] showing that voiceless plosives have a longer mean VOT. Because Place of Articulation is at the reference level for this coefficient, it can help us understand more about our second hypothesis about the effect of voicing. This large difference is consistent with the bimodal distributions observed in Figures 1, 2 and 3.
+
+The final two coefficients are interaction coefficients. `poabilabial:voicevcl` tells us the difference between voiced and voiceless plosives is 3.08ms smaller for bilabial plosives than alveolar plosives. The 95% credible interval is [-5.27, -0.81] . `poavelar:voicevcl` tells us that the difference between voiced and voiceless plosives is 6.06ms smaller for velar plosives than alveolar plosives. The 95% credible interval is [-8.29, -3.77]. As both 95% credible intervals for our interaction coefficients are below zero, there is evidence to suggest that the relationship between Place of Articulation and VOT differs depending on Voicing.
+
+
+Additionally, we calculated further summary measures and credible intervals of the model posteriors to support our hypotheses.
+
+```{r}
+#|label: posterior summary measures
+
+fixef(data_bm, probs = c(0.1, 0.9, 0.15, 0.85)) |>
+round(3) |>
+knitr::kable(
+col.names = c("mean", "SD", "l-80%", "u-80%", "l-70%", "u-70%"), caption = "Posterior summary measures")
+```
+
+Table 5 reports summary measures for VOT (mean, SD, 80% and 70% CrIs) of the posteriors of the regression coefficients.
+
+```{r}
+#|label: credible intervals
+
+posterior_summary(data_bm, probs = c(0.1, 0.9))[1:2,]
+posterior_summary(data_bm, probs = c(0.05, 0.95))[1:2,]
+posterior_summary(data_bm, probs = c(0.025, 0.975))[1:2,]
+```
+
+Here we can see that across the confidence levels of 80%, 90% and 95%, the results show a clear and reliable difference between alveolar and bilabial consonants. Starting from 20.61 units (`b_Intercept`), bilabial consonants decrease by an average of 6.80 units (`b_poabilabial`). Even at a 95% credible interval (-8.37 to -5.21), the range stays completely zero, confirming that bilabials consistently yield lower values than alveolars.
+
+
+Following that, we began to extract the model draws and work with the epred values.
+
+```{r}
+#|label: extracting draws
+
+data_bm_draws <- as_draws_df(data_bm)
+```
+
+```{r}
+#|label: epred grid
+
+epred_grid <- expand_grid(
+  poa = c("alveolar", "bilabial", "velar"),
+  voice = c("vcd", "vcl")
+)
+
+knitr::kable(epred_grid, caption = "Epred grid")
+```
+
+Table 6 reports all the possible combinations of the two categorical predictors: Place of Articulation and Voice. This table prepares the combinations that will be used to calculate the model's expected predictions using the `epred`() function. 
+
+```{r}
+#|label: calculate posterior draws of expected values 
+
+data_bm_epred <- epred_draws(
+  data_bm,
+  epred_grid
+)
+
+knitr::kable((head(data_bm_epred,10)), caption = "Posterior draws of expected values")
+```
+
+Table 7 shows the posterior draws of the expected VOT values for each combination of Place of Articulation and Voicing. Each draw represents a possible predicted VOT value. It allows us to examine the posterior distribution and subsequently calculate posterior means and credible intervals for each condition.
+
+```{r}
+#|label: epred summaries
+
+epred_sum <- epred_grid |>
+  add_epred_draws(data_bm) |>
+  group_by(poa, voice) |>
+  mean_qi(.epred)
+
+knitr::kable(epred_sum, caption = "Epred Summaries")
+```
+
+Table 8 shows the summary measures of the epred values of the data_bm model. In this table, we can see that all voiceless plosives have a notably higher expected mean VOT. 
+
+```{r fig.cap = "Plot of mean VOT of epred values"}
+#|label: epred plot
+
+data_bm_epred |> 
+  ggplot(aes(.epred, voice)) +
+  stat_halfeye(
+    width=0.95
+  ) +
+  facet_grid(rows = vars(poa), scales = "free_x") +
+  labs(x = "Mean VOT (ms)")
+```
+
+Here, in Figure 9 we have plotted the mean VOT of the epred values. 
+
+However, this can be re-plotted in order to better display these values, as is done in Figure 10.
+
+```{r fig.cap = "Re-plot of mean VOT of epred values"}
+#|label: epred plot 2
+
+data_bm_epred |> 
+  mutate(poa = factor(poa, levels = c("velar", "alveolar", "bilabial"))) |>
+  ggplot(aes(x = .epred, y = poa)) +
+  stat_halfeye(
+    width = 0.95
+  ) +
+  facet_wrap(~voice, scales = "free_x") +
+  labs(
+    x = "Mean VOT (ms)",
+    y = "Place of Articulation",
+    fill = "Place of Articulation"
+  ) +
+  guides(fill = guide_legend(reverse = TRUE)) +
+  theme(legend.position = "none"
+  )
+
+```
+
+This figure shows more clearly the expected prediction values in a more accessible way than Figure 9. The Place of Articulation is ordered based on anatomy to better visualise the trend of VOT increasing towards the back of the mouht. The expected posterior distributions of voiced plosives (shown on the left panel) shows that the expected mean VOT increases as Place of Articulation trends towards velarity. This strengthens our assumptions about H1 as it is consistent across voiceless stops with no overlap. Voiced plosives (on the right panel) only show this same trend in bilabials. Alveolar and velar plosives have a large overlap which suggests a level of uncertainty regarding their expected mean VOTs. Importantly, each panel in Figure 10 uses a different scale on the x-axis, so their relative positions are not indicative of mean VOT. The overlap observed in the voiced plosives is expected as our interaction coefficient $\beta_5$ from the model summary shows that the relationship between Place of Articulation and VOT is affected by voicing. Furthermore, the expected mean VOT is considerably higher for voiceless plosives in line with H2.
+
+Voiceless stops exhibited substantially longer VOT values than voiced stops across all Places of Articulation, indicating a strong effect of voicing. Predicted VOT also increased from bilabial to alveolar to velar stops. 
+However, the magnitude of the effect of `poa` varied according to `voice`. In the `voiced` condition, velars showed notably longer VOT than alveolars, while this difference was much smaller in the `voiceless` condition.
+This pattern is consistent with the negative interaction estimated in the regression model. The narrow posterior distributions indicate relatively precise estimates of the predicted means.
+
+We can examine this further by looking at the credible intervals of the VOT of the predicted posterior values. 
+
+```{r}
+#|label: edpred credible intervals
+
+data_bm_epred_cri <- data_bm_epred |> 
+  group_by(poa, voice) |>
+  summarise(
+    mean = round(mean(.epred), digits = 3),
+    lower = round(quantile2(.epred, probs = 0.025), digits = 3),
+    upper = round(quantile2(.epred, probs = 0.975), digits = 3),
+  )
+
+knitr::kable(data_bm_epred_cri, caption = "Epred credible intervals")
+
+```
+
+Table 9 shows the estimated posterior means and 95% credible intervals (lower and upper) of a dependent variable, grouped by Place of Articulation and Voicing. 
+Voiceless consonants show higher mean values than voiced consonants, whose mean VOTs are significantly lower. Within both Voicing categories, values increase progressively from bilabial to alveolar and velar places of articulation.
+
+We can plot these mean values with the credible interviews in order to visualise them. 
+
+```{r fig.cap = "Posterior prediction plot of mean VOT (poa by voice)"}
+#|label: posterior plot 1
+
+conditional_effects(data_bm, "poa:voice", method = "posterior_linpred")
+```
+
+Figure 11 reinforces the mean values previously calculated and provides a visualization of the rather small credible intervals (uncertainty). 
+The largest effect observed was voicing. Across all Places of Articulation, voiceless stops exhibited substantially longer predicted VOT values than voiced stops, with differences of approximately 70-80 ms.
+Within the both the voiced and voiceless categories, predicted VOT increased from bilabials to alveolars and was highest for velars. 
+
+To look more closely at the precise predicted VOT's, we can re-plot this information. Figure 12 shows the means and credible intervals, however separated by Voicing in order to show a more appropriate scale on the y-axis. 
+
+```{r}
+#|label: epred quantiles
+
+data_bm_epred_summary <- data_bm_epred |>
+  group_by(poa, voice) |>
+  summarise(
+    mean = mean(.epred),
+    lower = quantile(.epred, 0.025),
+    upper = quantile(.epred, 0.975),
+    .groups = "drop"
+  )
+```
+
+
+```{r fig.cap = "Re-plot of posterior prediction plot of mean VOT (poa by voice)"}
+#|label: re-plot of posterior prediction plot of mean VOT
+
+data_bm_epred_summary |>
+  ggplot(aes(x = poa, y = mean)) +
+  geom_linerange(
+    aes(ymin = lower, ymax = upper),
+    linewidth = 1.2
+  ) +
+  geom_point(size = 2) +
+  facet_wrap(~voice, scales = "free_y") +
+  labs(
+    x = "Place of Articulation",
+    y = "Mean VOT (ms)",
+    colour = "Place of Articulation"
+  )
+```
+
+Here we can better observe the mean values. For the voiced phonemes: 13.8ms for bilabial, 20.6ms for alveolar and 27.7ms for velar. For voiceless phonemes: 88.6ms for bilabial, 98.5ms for alveolar and finally 99.4ms for velar. 
+
+
+## Discussion
+
+Our research hypotheses were:
+
+H1: Bilabial word-initial plosives will have shorter VOT and that VOT will increase as the Place of Articulation moves backwards in the mouth from bilabial, alveolar to velar.
+
+H2: Voiceless word-initial plosives will have longer VOT than voiced.
+
+We conducted a secondary analysis on data from Chodroff & Wilson (2017) using a Bayesian regression analysis. The original paper made use of frequentist linear regression and mixed-effects regression, whereas we implemented a Gaussian regression; including interaction terms for Place of Articulation and voicing. Additionally, our study did not investigate connected speech, speech rate or individual vowel properties.
+We aimed to estimate the magnitude and posterior uncertainty of the effects of Voicing, Place of Articulation and their interaction on Voice Onset Time. Our results are largely in line with the conclusions of the original analysis by Chodroff & Wilson (2017).
+
+
+Regarding H1, our study exhibited that voiced plosives show a clear increasing trend of mean VOT in the order of bilabial, alveolar and velar. Voiceless plosives show a similar overall trend with a degree of uncertainty due to the overlap in estimated posterior distributions shown in Figures 9 and 10.
+
+
+Our analysis also agrees with the original findings of Chodroff & Wilson (2017), regarding H2. Their descriptive statistics on VOT for each stop category shows that voiceless stops show a considerably longer mean VOT than voiced stops.
+This is consistent with our observation that the mean VOT for voiced stops was 20.7ms and voiceless stops were 95.3ms.
+
+
+Our observed differences are substantially larger when considering voicing than Place of Articulation. The difference in results with our Bayesian analysis does not indicate any substantial differences than with their mixed-effects regression as our analyses drew the same conclusions. Although the potential uncertainty regarding voiceless alveolar and velar plosive linear order would be an interesting area for further study.
+
+
+## References 
+
+
+Abramson, A. S., & Whalen, D. H. (2017). Voice Onset Time (VOT) at 50: Theoretical and practical issues in measuring voicing distinctions. Journal of Phonetics, 63, 75-86. 10.1016/j.wocn.2017.05.002
+
+Bürkner, P.-C. (2017). brms: An R package for Bayesian multilevel models using Stan. Journal of Statistical Software, 80(1), 1–28. https://doi.org/10.18637/jss.v080.i01
+
+Chen, C. Y. D., Liu, W. Y. W., & Yeh, T. F .N. (2023). Factors affecting voice onset time in English stops: English proficiency, gender, place of articulation, and vowel context. Concentric: Studies in Linguistics, 49(2), 316-349.  https://doi.org/10.1075/consl.22040.che
+
+Cho, T., & Ladefoged, P. (1999). Variation and universals in VOT: Evidence from 18 languages. Journal of Phonetics, 27(2), 207-229. 10.1006/jpho.1999.0094
+
+Chodroff, E., & Wilson, C. (2017). Structure in talker-specific phonetic realization: Covariation of stop consonant VOT in American English. Journal of Phonetics, 61, 30-47. 10.1016/j.wocn.2017.01.001
+
+Coretta, S. (2026). Quantitative data analysis for linguists in R (Version 2.5). https://stefanocoretta.github.io/qdal/
+
+Giegerich, H. J. (1992). English Phonology: An Introduction. Cambridge: Cambridge University Press.
+
+Lisker, L., & Abramson, A. S. (1964). A Cross-Language Study of Voicing in Initial Stops: Acoustical Measurements. WORD, 20(3), 384–422. https://doi.org/10.1080/00437956.1964.11659830
+
+MacKay, I. R. A. (2023). Sounds of North American English. In Phonetics and Speech Science (pp. 176–185). chapter, Cambridge: Cambridge University Press.
+ 
+Nearey, T. M., & Rochet, B. L. (1994). Effects of place of articulation and vowel context on VOT production and perception for French and English stops. Journal of the International Phonetic Association, 24(1), 1–18. http://www.jstor.org/stable/44526152
+
+R Core Team. (2026). R: A language and environment for statistical computing (Version 4.5.2) [Computer software]. R Foundation for Statistical Computing. r-project.org
+
+Vasishth, S., Nicenboim, B., Beckman, M. E., Li, F., & Kong, E. J. (2018). Bayesian data analysis in the phonetic sciences: A tutorial introduction. Journal of Phonetics, 71, 147-161 10.1016/j.wocn.2018.07.008
+
+Weismer, G. (1979). Sensitivity of voice-onset time (VOT) measures to certain segmental features in speech production. Journal of Phonetics, 7(2), 197-204. https://doi.org/10.1016/S0095-4470(19)31041-1.

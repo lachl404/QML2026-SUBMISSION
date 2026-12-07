@@ -1,0 +1,2029 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="GROUP 8">
+<meta name="dcterms.date" content="2026-04-12">
+
+<title>QML 2026 Data analysis report</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="submission_files/libs/clipboard/clipboard.min.js"></script>
+<script src="submission_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="submission_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="submission_files/libs/quarto-html/popper.min.js"></script>
+<script src="submission_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="submission_files/libs/quarto-html/anchor.min.js"></script>
+<link href="submission_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="submission_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="submission_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="submission_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="submission_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="submission.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">QML 2026 Data analysis report</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>GROUP 8 </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">April 12, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<table class="caption-top table">
+<colgroup>
+<col style="width: 37%">
+<col style="width: 62%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Group Project title</td>
+<td>A Secondary Analysis of an Existing Dataset: ‘Covariation of Stop consonant VOT in American English’.</td>
+</tr>
+<tr class="even">
+<td>Group members</td>
+<td>B217856, B312715, B312771, B250318</td>
+</tr>
+</tbody>
+</table>
+<section id="background" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="background"><span class="header-section-number">1</span> Background</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: setup</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_light</span>())</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(brms)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidybayes)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(posterior)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggdist)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(bayesplot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Plosives are produced through the complete obstruction of airflow in the vocal tract followed by a release of the closure (Giegerich, 1992). In General American English (GA), the six word-initial plosives are /p, t, k, b, d, g/. When split by voicing, the voiced plosives are /b, d ,g/ and the unvoiced plosives are /p, t, k/. When split by Place of Articulation, /p, b/ are bilabial, /t, d/ are alveolar and /k, g/ are velar (MacKay, 2023). Consequently, voice onset time (VOT) measures the time between the release of a plosive consonant and the vocal folds beginning to vibrate upon realisation of the following sound. Lisker and Abramson (1964) establish that VOT is an important measure for separating phonemic categories cross-linguistically. They identify three broad categories: negative VOT, where voicing begins before the release of the plosive, so the vocal fold vibrates during closure; short lag VOT, where voicing occurs shortly after release; and long lag VOT, where there is a longer delay before voicing. In GA, voiceless word-initial plosives /p, t, k/ are typically realised with long lag VOT when occurring in stressed syllables whereas voiced plosives /b, d, g/ generally demonstrate shorter VOT. This can be attributed to how the voiceless plosives /p, t, k/ are typically aspirated in stressed word-initial positions (Giegerich, 1992) while /b, d, g/ are typically unaspirated (Chen, Liu &amp; Yeh, 2023). However, voiced plosives are not always realised with continuous vocal fold vibration throughout closure, so we should note that the distinction between voiced and voiceless stops may not be represented exclusively by the presence or absence of voicing, but also by differences in VOT (Abramson &amp; Whalen, 2017).</p>
+<p>In addition to voicing and aspiration, other factors also influence VOT. Linguistically, this includes the Place of Articulation and the following vowel. Cho and Ladefoged (1999), corroborating with Lisker and Abramson (1964), show that cross-linguistically, VOT exhibits the following patterns in relation to Place of Articulation: firstly that VOT increases as the closure moves further back; secondly that VOT increases as contact area increases; and thirdly that VOT shortens as the speed of the articulator increases. Nearey and Rochet (1994) found that /i/ produced the longest VOT for /t/ and /k/ while /u/ produced the longest VOT for /p/. However, they also observed that this trend was not consistent across speakers due to relations with other factors such as tenseness. Weismer (1979) investigated the effects of vowel tenseness and final-consonant voicing on VOT of word-initial consonants and found that VOT was longer with tense vowels than lax vowels regardless of the voicing of the final consonant. Yet, Weismer also found that this difference was small, which suggests that other phonetic factors such as aspiration or Place of Articulation have a bigger influence on VOT.</p>
+<p>Chodroff and Wilson (2017) investigates how individual speakers differ in their realisation of VOT in word-initial American English plosives. They examined the plosives to be /pʰ, tʰ, kʰ, b, d, g/, where /pʰ, tʰ, kʰ/ were identified to be aspirated. Two different data sets were used, including isolated consonant-vowel-consonant (CVC) syllables and an extensive multi-speaker corpus of connected read speech. The researchers found strong correlations between VOT values across different consonant categories: for example, speakers who produced longer VOT for aspirated /pʰ/ also produced relatively long VOT for aspirated /kʰ/, with the correlation coefficient exceeding 0.80. From a frequentist approach, this suggests that speakers maintain relatively consistent articulatory patterns in the production of speech, as opposed to speaker-specific variation being random or independent occurrences. However, based on the findings of Chodroff and Wilson (2017), a secondary investigation of factors contributing to individual differences in VOT is valuable and viable. Particularly, examining the interaction between voicing and Place of Articulation could enable us to establish whether the Place of Articulation influences voiced and voiceless plosives differently. While Chodroff and Wilson (2017) used a frequentist statistical approach to investigate speaker-specific variation in VOT, we aim to reanalyse their data using a Bayesian framework and focusing on the data set as a whole - not specific to individual speakers. Bayesian methods estimate posterior distributions and allow researchers to evaluate the plausibility of different parameters given the observed data (Vasishth et al., 2018). Although frequentist models can account for individual speaker variation, Bayesian models can quantify uncertainty surrounding population-level estimates. Bayesian methods also allow researchers to examine effects through credible intervals, which enables more emphasis to be placed on the influence of phonetic factors, rather than relying primarily on whether they reach an arbitrary threshold of statistical significance (Vasishth et al., 2018). A Bayesian framework also allows for the incorporation of prior distributions, which is relevant for extending Chodroff and Wilson’s (2017) research to accommodate additional relationships, such as the interactions between voicing and Place of Articulation. Ultimately, adopting a Bayesian approach will help establish if the relationships identified in Chodroff and Wilson’s (2017) original study remains evident while allowing for deeper relationships to be examined.</p>
+<section id="research-questionshypotheses" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="research-questionshypotheses"><span class="header-section-number">1.1</span> Research Questions/Hypotheses</h3>
+<p>When differing by Voicing, how does Place of Articulation affect voice onset time for word-intial plosives in American English? Based on the findings of the original paper and the background research, we can hypothesis that:</p>
+<p>H1: Bilabial word-initial plosives will have shorter VOT and that VOT will increase as the Place of Articulation moves backwards in the mouth from bilabial, alveolar to velar.</p>
+<p>H2: Voiceless word-initial plosives will have longer VOT than voiced.</p>
+<p>It should be noted that research shows that there are various other factors impacting the VOT, however this study will focus only on the affect of Place of Articulation and Voicing.</p>
+</section>
+</section>
+<section id="methods" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="methods"><span class="header-section-number">2</span> Methods</h2>
+<p>Chodroff &amp; Wilson (2017) collected the data through a controlled speech-production experiment, in which, 24 (11 female and 13 male) students from Johns Hopkins University took part. All participants were native speakers of American English. They either received 10$ or partial course credit. Each participant was asked to pronounce a series of CVC syllables (consonant-vowel-consonant). The experiment included 6 different initial stop consonants and 10 different vowels, while the final consonant was always a voiceless coronal stop. The experiment was divided into 5 blocks. Each syllable appeared once in every block, and the stimuli were randomised using PsycoPy software, resulting into a maximum of 50 tokens per consonant and participant (45 for [tʰ] ). To ensure that the participants pronounced the vowels correctly and had the desired intonation, each stimulus was displayed alongside a rhyming reference word. The participant’s speech was recorded in a sound-attenuated booth using a microphone and a digital recorder. After collecting the recordings, the researchers used the Penn Phonetics Lab Forced Aligner to perform the initial segmentation of the data collected. And, the researchers manually identified the Voice Onset Time (VOT) of all word-initial stop consonants using a waveform and spectrogram displays in Praat. Finally, they also measured vowel duration to use it as an indicator of local speaking rate. In total. 6,776 speech tokens were analysed, while 68 additional tokens were excluded due to pronunciation errors.</p>
+<section id="open-research-statement" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="open-research-statement"><span class="header-section-number">2.1</span> Open Research statement</h3>
+<p>The Research Compendium of the original study (including data and code) is available at <a href="https://osf.io/k6djr/overview" class="uri">https://osf.io/k6djr/overview</a>. The Compendium is structured thus: the repository links the final analysis paper of the study, it contains a Praat script (<code>cueAnalysis_engCVC.praat</code>) used to extract VOT, vowel duration, and F0 measurements from an American English CVC corpus. It also includes the resulting acoustic data set in text file format (<code>cueAnalysis_engCVC.txt</code>) and documentation describing the variables and participants in the README and speaker list files. The repository also contains R scripts (<code>engcvc.R</code> and <code>mixer6_vot.R</code>) and RData files used to process data, conduct statistical analysis and visualisation - hence allowing the analyses to be reproduced.</p>
+<p>The Research Compendium of our study is available at <a href="https://github.com/lachl404/QML2026-SUBMISSION/tree/main" class="uri">https://github.com/lachl404/QML2026-SUBMISSION/tree/main</a>. It contains a Quarto document (<code>submission.qmd</code>) with the R code necessary to run the analysis and the data from the original project (<code>eng.cvc1</code>). It also contains <code>vot_data.csv</code> that we created to aid with reproducibility. A PDF can also be found for readability purposes. Additionally there is a cache file for the regression model’s code (<code>data_bm_cache</code>). The Quarto document allows the analysis to be reproduced in a step-by-step manner.</p>
+</section>
+</section>
+<section id="data" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="data"><span class="header-section-number">3</span> Data</h2>
+<p>In order to be able to work with this data, all data objects had to first be loaded in .RData format (from <code>eng_cvc.RData</code>, which can be found in the previously linked repository) into the global environments tab of R studio directly from the repository file. Next the complete complied tabular data (<code>eng.cvc1</code>) was selected and was downloaded onto the laptop. To do this, the RData was converted into a csv file named <code>vot_data</code> using the the <code>write.csv()</code> function.</p>
+<section id="read-and-process-the-data" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="read-and-process-the-data"><span class="header-section-number">3.1</span> Read and process the data</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"./data/vot_data.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Table 1 shows a preview of the date (note that various unnecessary columns, such as the numerous <code>binX</code>, have been removed from the preview).</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: data preview</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(subj, trial, word, phon, body, vot_ms, peak, voice, height, vowel_height, vowel_tense, gender) <span class="sc">|&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Data preview"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Data preview</caption>
+<colgroup>
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 5%">
+<col style="width: 6%">
+<col style="width: 10%">
+<col style="width: 9%">
+<col style="width: 6%">
+<col style="width: 7%">
+<col style="width: 13%">
+<col style="width: 12%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">subj</th>
+<th style="text-align: right;">trial</th>
+<th style="text-align: left;">word</th>
+<th style="text-align: left;">phon</th>
+<th style="text-align: left;">body</th>
+<th style="text-align: right;">vot_ms</th>
+<th style="text-align: right;">peak</th>
+<th style="text-align: left;">voice</th>
+<th style="text-align: left;">height</th>
+<th style="text-align: left;">vowel_height</th>
+<th style="text-align: left;">vowel_tense</th>
+<th style="text-align: left;">gender</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">KOOT</td>
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">OOT</td>
+<td style="text-align: right;">95.41298</td>
+<td style="text-align: right;">2229.320</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">tense</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">DOAT</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">OAT</td>
+<td style="text-align: right;">28.71623</td>
+<td style="text-align: right;">4220.694</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">mid</td>
+<td style="text-align: left;">nonhigh</td>
+<td style="text-align: left;">tense</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: left;">TEET</td>
+<td style="text-align: left;">T</td>
+<td style="text-align: left;">EET</td>
+<td style="text-align: right;">110.34949</td>
+<td style="text-align: right;">7449.822</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">tense</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: left;">GATE</td>
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">ATE</td>
+<td style="text-align: right;">32.74511</td>
+<td style="text-align: right;">2955.243</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">mid</td>
+<td style="text-align: left;">nonhigh</td>
+<td style="text-align: left;">tense</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: left;">DAUGHT</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">AUGHT</td>
+<td style="text-align: right;">15.84226</td>
+<td style="text-align: right;">3568.258</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">mid</td>
+<td style="text-align: left;">nonhigh</td>
+<td style="text-align: left;">tense</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: left;">DATE</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">ATE</td>
+<td style="text-align: right;">25.26299</td>
+<td style="text-align: right;">5346.921</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">mid</td>
+<td style="text-align: left;">nonhigh</td>
+<td style="text-align: left;">tense</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: left;">KOOT</td>
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">OOT</td>
+<td style="text-align: right;">108.05372</td>
+<td style="text-align: right;">1470.714</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">high</td>
+<td style="text-align: left;">tense</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: left;">KAT</td>
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">AT</td>
+<td style="text-align: right;">111.33386</td>
+<td style="text-align: right;">2819.514</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">nonhigh</td>
+<td style="text-align: left;">lax</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: left;">GUTT</td>
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">UTT</td>
+<td style="text-align: right;">31.41872</td>
+<td style="text-align: right;">2598.786</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">mid</td>
+<td style="text-align: left;">nonhigh</td>
+<td style="text-align: left;">lax</td>
+<td style="text-align: left;">female</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">CVC01</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">DAT</td>
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">AT</td>
+<td style="text-align: right;">17.72716</td>
+<td style="text-align: right;">8000.000</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">low</td>
+<td style="text-align: left;">nonhigh</td>
+<td style="text-align: left;">lax</td>
+<td style="text-align: left;">female</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>In this data set the relevant columns to our study will be the <code>phon</code>, <code>vot_ms</code> and <code>voice</code> columns. The <code>phon</code> column is a character column that details which specific phoneme is being focused on. For this project there are only plosive sounds, which make up the columns 6 levels; /b, d, g, k, p, t/. The <code>vot_ms</code> column is a continuous numerical column that tells us the voice onset time of each utterance, measured in milliseconds. Finally, the <code>voice</code> column is a character column that tells us the voicing of the phoneme. It has 2 variants; <code>vcd</code> (voiced) and <code>vcl</code> (voiceless).</p>
+<p>Table 2 shows a preview of the data, including just the relevant columns.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: specific data preview</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(phon, voice, vot_ms) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Specific data preview"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Specific data preview</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">phon</th>
+<th style="text-align: left;">voice</th>
+<th style="text-align: right;">vot_ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">95.41298</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">28.71623</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">110.34949</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">32.74511</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">15.84226</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">25.26299</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">108.05372</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">111.33386</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">31.41872</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">17.72716</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Since this analysis will consider Place of Articulation, a new column (<code>poa</code>) has been created to display this: the plosives are either bilabial, alveolar or velar.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: mutate new column </span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">poa =</span> <span class="fu">case_when</span>(</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      phon <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"P"</span>, <span class="st">"B"</span>) <span class="sc">~</span> <span class="st">"bilabial"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      phon <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"T"</span>, <span class="st">"D"</span>) <span class="sc">~</span> <span class="st">"alveolar"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      phon <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"K"</span>, <span class="st">"G"</span>) <span class="sc">~</span> <span class="st">"velar"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Table 3 displays the data featuring this new column.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: updated data preview</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(phon, poa, voice, vot_ms) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Updated data preview"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Updated data preview</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">phon</th>
+<th style="text-align: left;">poa</th>
+<th style="text-align: left;">voice</th>
+<th style="text-align: right;">vot_ms</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">95.41298</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">28.71623</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">T</td>
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">110.34949</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">32.74511</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">15.84226</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">25.26299</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">108.05372</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">111.33386</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">G</td>
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">31.41872</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D</td>
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">17.72716</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="descriptive-statistics" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="descriptive-statistics"><span class="header-section-number">3.2</span> Descriptive statistics</h3>
+<p><strong>Counting Observations</strong></p>
+<p>First we checked to see what phones had data been recorded for and how many tokens were recorded for each.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: counting phones</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(phon, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 2
+  phon      n
+  &lt;chr&gt; &lt;int&gt;
+1 D      1154
+2 K      1152
+3 G      1146
+4 B      1145
+5 P      1143
+6 T      1036</code></pre>
+</div>
+</div>
+<p>Then we checked how many tokens were observed for each voiced and voiceless phonemes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: counting observations</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span> </span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(voice, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 2
+  voice     n
+  &lt;chr&gt; &lt;int&gt;
+1 vcd    3445
+2 vcl    3331</code></pre>
+</div>
+</div>
+<p>Next we checked the amount of tokens observed for each Place of Articulation per voicing.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: counting observations</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span> </span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(poa,voice, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  poa      voice     n
+  &lt;chr&gt;    &lt;chr&gt; &lt;int&gt;
+1 alveolar vcd    1154
+2 velar    vcl    1152
+3 velar    vcd    1146
+4 bilabial vcd    1145
+5 bilabial vcl    1143
+6 alveolar vcl    1036</code></pre>
+</div>
+</div>
+<p><strong>Summary Measures</strong></p>
+<p>We first calculated the summary measures of the VOT for each plosive phoneme being analysed.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: summary measures of VOT by phone</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(phon) <span class="sc">|&gt;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_vot=</span> <span class="fu">round</span>(<span class="fu">mean</span>(vot_ms,<span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_vot=</span> <span class="fu">round</span>(<span class="fu">median</span>(vot_ms ,<span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_vot=</span> <span class="fu">round</span>(<span class="fu">sd</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_vot=</span> <span class="fu">round</span>(<span class="fu">max</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_vot=</span> <span class="fu">round</span>(<span class="fu">min</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>)</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 6
+  phon  mean_vot median_vot sd_vot max_vot min_vot
+  &lt;chr&gt;    &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+1 B         13.8       13.0   4.97    51.1    2.67
+2 D         20.6       19.4   6.96    71.1    6.46
+3 G         27.6       25.9   9.77    80.6   11.0 
+4 K         99.4       99.4  24.5    191.    39.8 
+5 P         88.6       88.0  26.9    210.    20.8 
+6 T         98.5       97.0  28.2    223.    33.5 </code></pre>
+</div>
+</div>
+<p>Then we calculated the summary measures of VOT for each Place of Articulation.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: summary measures of VOT by poa</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(poa) <span class="sc">|&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_vot=</span> <span class="fu">round</span>(<span class="fu">mean</span>(vot_ms,<span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_vot=</span> <span class="fu">round</span>(<span class="fu">median</span>(vot_ms ,<span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_vot=</span> <span class="fu">round</span>(<span class="fu">sd</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_vot=</span> <span class="fu">round</span>(<span class="fu">max</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_vot=</span> <span class="fu">round</span>(<span class="fu">min</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 6
+  poa      mean_vot median_vot sd_vot max_vot min_vot
+  &lt;chr&gt;       &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+1 alveolar     57.4       32.8   43.8    223.    6.46
+2 bilabial     51.2       30.1   42.1    210.    2.67
+3 velar        63.6       53.5   40.5    191.   11.0 </code></pre>
+</div>
+</div>
+<p>And we then did the same for the VOT of both voiced and voiceless phonemes.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: summary measures of VOT by voice</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(voice) <span class="sc">|&gt;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_vot=</span> <span class="fu">round</span>(<span class="fu">mean</span>(vot_ms,<span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_vot=</span> <span class="fu">round</span>(<span class="fu">median</span>(vot_ms ,<span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_vot=</span> <span class="fu">round</span>(<span class="fu">sd</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_vot=</span> <span class="fu">round</span>(<span class="fu">max</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_vot=</span> <span class="fu">round</span>(<span class="fu">min</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 6
+  voice mean_vot median_vot sd_vot max_vot min_vot
+  &lt;chr&gt;    &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt;   &lt;dbl&gt;   &lt;dbl&gt;
+1 vcd       20.7       18.7   9.38    80.6    2.67
+2 vcl       95.4       94.0  27.0    223.    20.8 </code></pre>
+</div>
+</div>
+<p>Then finally we calculated the summary measures of VOT for each Place of Articulation by Voicing, as shown in Table 4.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: summary measures of VOT by voice and poa</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(voice, poa) <span class="sc">|&gt;</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_vot=</span> <span class="fu">round</span>(<span class="fu">mean</span>(vot_ms,<span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_vot=</span> <span class="fu">round</span>(<span class="fu">median</span>(vot_ms ,<span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sd_vot=</span> <span class="fu">round</span>(<span class="fu">sd</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_vot=</span> <span class="fu">round</span>(<span class="fu">max</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>),</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_vot=</span> <span class="fu">round</span>(<span class="fu">min</span>(vot_ms, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">digit =</span> <span class="dv">3</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  )<span class="sc">|&gt;</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">caption =</span> <span class="st">"Summary measures of VOT by voice and poa"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Summary measures of VOT by voice and poa</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">voice</th>
+<th style="text-align: left;">poa</th>
+<th style="text-align: right;">mean_vot</th>
+<th style="text-align: right;">median_vot</th>
+<th style="text-align: right;">sd_vot</th>
+<th style="text-align: right;">max_vot</th>
+<th style="text-align: right;">min_vot</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: right;">20.608</td>
+<td style="text-align: right;">19.366</td>
+<td style="text-align: right;">6.959</td>
+<td style="text-align: right;">71.127</td>
+<td style="text-align: right;">6.457</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">bilabial</td>
+<td style="text-align: right;">13.814</td>
+<td style="text-align: right;">12.993</td>
+<td style="text-align: right;">4.969</td>
+<td style="text-align: right;">51.138</td>
+<td style="text-align: right;">2.673</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">vcd</td>
+<td style="text-align: left;">velar</td>
+<td style="text-align: right;">27.636</td>
+<td style="text-align: right;">25.946</td>
+<td style="text-align: right;">9.769</td>
+<td style="text-align: right;">80.610</td>
+<td style="text-align: right;">10.974</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">vcl</td>
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: right;">98.478</td>
+<td style="text-align: right;">96.962</td>
+<td style="text-align: right;">28.218</td>
+<td style="text-align: right;">223.437</td>
+<td style="text-align: right;">33.470</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">vcl</td>
+<td style="text-align: left;">bilabial</td>
+<td style="text-align: right;">88.560</td>
+<td style="text-align: right;">88.021</td>
+<td style="text-align: right;">26.900</td>
+<td style="text-align: right;">210.087</td>
+<td style="text-align: right;">20.755</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">vcl</td>
+<td style="text-align: left;">velar</td>
+<td style="text-align: right;">99.411</td>
+<td style="text-align: right;">99.371</td>
+<td style="text-align: right;">24.499</td>
+<td style="text-align: right;">190.526</td>
+<td style="text-align: right;">39.783</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>Summary Plots</strong></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: density plot for overall vot</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(vot_ms))<span class="sc">+</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>()<span class="sc">+</span></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rug</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>) <span class="sc">+</span></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>   <span class="fu">labs</span>(</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Overall VOT Density"</span>,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"VOT (ms)"</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Density plot for overall vot</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Figure 1. Shows the left-skewed density of Voice Onset Time in milliseconds across all speakers and all utterances collected in the research, regardless of Place of Articulation or Voicing. The density is high around 20ms, although there is another smaller peak at around 90ms.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: density plot of vot by poa</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(vot_ms, <span class="at">colour=</span> poa))<span class="sc">+</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>()<span class="sc">+</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rug</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>) <span class="sc">+</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>   <span class="fu">labs</span>(</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VOT Density by Place of Articulation"</span>,</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"VOT (ms)"</span>,</span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"Place of Articulation"</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Density plot of vot by poa</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Figure 2. Shows the left-skewed density of Voice Onset Time in milliseconds across all speakers for each Place of Articulation of the plosive phonemes collected in the research, regardless of Voicing. It is seen that bilabial phonemes have the highest density around 12.5ms, alveolars at 20ms and velars at 25ms. Though they each have a smaller second density peak at around 87.5ms, 110ms and 90ms respectively. There appears to be a relatively stable increasing in VOT from bilabial to alveolar to velar in the first peak, however at the second velar phonemes seem to have the longest VOT’s.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: density plot for vot by voice</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(vot_ms, <span class="at">colour=</span> voice))<span class="sc">+</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_density</span>()<span class="sc">+</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_rug</span>(<span class="at">alpha =</span> <span class="fl">0.05</span>) <span class="sc">+</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>   <span class="fu">labs</span>(</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VOT Density by Voicing"</span>,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"VOT (ms)"</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"Voicing"</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Density plot for vot by voice</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Figure 3. Shows the density of Voice Onset Time in milliseconds across all speakers by Voicing of the plosive phonemes collected in the research, regardless Place of Articulation. Here it is seen that voiced phonemes have a density peak at around 12.5ms and voiceless phonemes at 87.5ms. These two peaks resemble those of the previous graphs, suggesting that the density split of VOT is caused by Voicing.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: covariation jitter/ violin plot of vot</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>data <span class="sc">|&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> poa, <span class="at">y =</span> vot_ms, <span class="at">fill =</span> voice)) <span class="sc">+</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_violin</span>(<span class="at">alpha =</span> <span class="fl">0.6</span>, <span class="at">position =</span> <span class="fu">position_dodge</span>(<span class="at">width =</span> <span class="fl">0.8</span>)) <span class="sc">+</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="fu">aes</span>(<span class="at">color =</span> voice, <span class="at">alpha =</span> <span class="fl">0.03</span>),</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">position =</span> <span class="fu">position_jitterdodge</span>(<span class="at">jitter.width =</span> <span class="fl">0.2</span>, <span class="at">dodge.width =</span> <span class="fl">0.8</span>),</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">alpha =</span> <span class="fl">0.1</span>, <span class="at">size =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"VOT Distribution by Place of Articulation and Voicing"</span>,</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">x =</span> <span class="st">"Place of Articulation"</span>, </span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Voice Onset Time (ms)"</span>) <span class="sc">+</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Covariation jitter plot with violin of vot</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Figure 4. Shows again the distribution of Voice Onset Time (ms) for each Place of Articulation by Voicing, this time also including individual measurement points.</p>
+</section>
+</section>
+<section id="regression-modelling" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="regression-modelling"><span class="header-section-number">4</span> Regression modelling</h2>
+<p>We will fit a Gaussian Regression Model with the following formula:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{VOT} &amp; \sim Gaussian(\mu, \sigma)\\
+\mu &amp; = \beta_0 + \beta_1 \cdot poa + \beta_2 \cdot voice
+\end{aligned}
+\]</span></p>
+<p>However, as we cannot include categorical variables in the formula directly, we dummy-code the treatment contrasts, and assume that <code>vcd</code>(<span class="math inline">\(ph_{VD}\)</span>) and <code>alveolar</code> (<span class="math inline">\(poa_{AL}\)</span>) are the reference levels.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><code>poa</code></th>
+<th><span class="math display">\[poa_{BI}\]</span></th>
+<th><span class="math display">\[poa_{VE}\]</span></th>
+<th><span class="math display">\[ph_{VL}\]</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>alveolar</code> = <code>voiced</code></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>alveolar</code> = <code>voiceless</code></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><code>bilabial</code> = <code>voiced</code></td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>bilabial</code> = <code>voiceless</code></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td><code>velar</code> = <code>voiced</code></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td><code>velar</code> = <code>voiceless</code></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>We are also interested in the interaction of voicing and Place of Articulation and whether this affects observed VOT. As we observed that mean VOT increases depending on <code>poa</code> from bilabial, alveolar to velar, we would like to investigate whether this shows a relationship with voicing as individual items vary.</p>
+<p>So we included two interaction coefficients <span class="math inline">\(\beta_4\)</span> ([p]) and <span class="math inline">\(\beta_5\)</span> ([k]) in our formula. [d] is absent from the interaction because it is the reference level similarly [t] is absent because it shares place of articulation with the reference level:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{VOT}_i &amp;\sim Gaussian(\mu_i, \sigma) \\
+\mu_i={}&amp;\beta_0+\beta_1 \cdot poa_{BI_i}+\beta_2 \cdot poa_{VE_i}\\
+&amp;+\beta_3 \cdot ph_{VL_i}\\
+&amp;+\beta_4 \cdot poa_{BI_i}\cdot ph_{VL_i}\\
+&amp;+\beta_5 \cdot poa_{VE_i}\cdot ph_{VL_i}
+\end{aligned}
+\]</span></p>
+<p>Now we can fit the model.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: fit model </span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>data_bm <span class="ot">&lt;-</span> <span class="fu">brm</span>(</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>vot_ms <span class="sc">~</span> poa <span class="sc">+</span> voice <span class="sc">+</span> poa<span class="sc">:</span>voice,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="at">data =</span> data,</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="at">family =</span> gaussian,</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="at">cores =</span> <span class="dv">4</span>,</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="at">seed =</span> <span class="dv">17943</span>,</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="at">file =</span> <span class="st">"./cache/data_bm_cache"</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>We can then complete a posterior predictor check to asses the adequacy of our models fit.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: posterior predictor check</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pp_check</span>(data_bm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Posterior predictor check plot</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>In Figure 5, we can see that the model has generally fit the observed data well. It displays the bimodal structure of the distribution, showing the distinction between voiced and voiceless phonemes. However, a limitation of this model is that it underestimates the concentration of observations at low VOT values and has not replicated the large difference of peak heights between voiced and voiceless sounds.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: plot model </span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(data_bm, <span class="at">combo =</span> <span class="fu">c</span>(<span class="st">"dens"</span>, <span class="st">"trace"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Posterior density and trace plots of the data_bm model</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-19-2.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Posterior density and trace plots of the data_bm model</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Figure 7 shows the posterior density and trace plots of the Bayesian model (data_bm). The density plots show the posterior distributions of the model parameters, while the trace plots illustrate the sampling behavior across the four Markov chains over 1,000 iterations. These plots help asses parameter uncertainty and the convergence and mixing of the chains.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: mcmc traceplot</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mcmc_trace</span>(data_bm, <span class="at">regex_pars =</span> <span class="st">"^b_|sigma"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>MCMC traceplot of model data_bm</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: model summary</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(data_bm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> Family: gaussian 
+  Links: mu = identity 
+Formula: vot_ms ~ poa + voice + poa:voice 
+   Data: data (Number of observations: 6776) 
+  Draws: 4 chains, each with iter = 2000; warmup = 1000; thin = 1;
+         total post-warmup draws = 4000
+
+Regression Coefficients:
+                     Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS
+Intercept               20.63      0.57    19.51    21.72 1.00     2416
+poabilabial             -6.82      0.80    -8.34    -5.25 1.00     2536
+poavelar                 7.01      0.81     5.40     8.54 1.00     2303
+voicevcl                77.83      0.82    76.21    79.42 1.00     2373
+poabilabial:voicevcl    -3.08      1.15    -5.27    -0.81 1.00     2419
+poavelar:voicevcl       -6.06      1.15    -8.29    -3.77 1.00     2207
+                     Tail_ESS
+Intercept                2867
+poabilabial              2690
+poavelar                 2477
+voicevcl                 2571
+poabilabial:voicevcl     3041
+poavelar:voicevcl        2849
+
+Further Distributional Parameters:
+      Estimate Est.Error l-95% CI u-95% CI Rhat Bulk_ESS Tail_ESS
+sigma    19.36      0.16    19.05    19.68 1.00     3892     2775
+
+Draws were sampled using sampling(NUTS). For each parameter, Bulk_ESS
+and Tail_ESS are effective sample size measures, and Rhat is the potential
+scale reduction factor on split chains (at convergence, Rhat = 1).</code></pre>
+</div>
+</div>
+<p>The <span class="math inline">\(\hat{R}\)</span> values in the summary are all <code>1.00</code> which indicate that the MCMC chains have converged correctly. Similarly, the <code>Bulk_ESS</code> and <code>Tail_ESS</code> effective sample sizes and the trace plots in Figure 7 and 8 show that the chains have mixed correctly. This helps ensure the model ran correctly.</p>
+<p>In the model summary, the intercept represents the estimated mean VOT of voiced alveolar plosives ([d]) at approximately 20.63ms with a 95% credible interval of [19.51, 21.72]. The <code>poabilabial</code> row represents the difference between bilabial and alveolar plosives when they are both voiced, more specifically it compares [b] and [d]. The negative value of -6.82ms for <code>poabilabial</code> suggests voiced bilabial plosives have a shorter estimated mean VOT than voiced alveolar plosives. The 95% credible interval [-8.34, -5.25] lies below zero which align with our expectations. <code>poavelar</code> represents the difference between velar and alveolar plosives when they are voiced, comparing [g] and [d]. The estimated difference is 7.01ms suggesting that [g] has a longer mean VOT. The 95% credible interval is [5.40, 8.54]. This supports our hypothesis that VOT increases as Place of Articulation moves to the rear of the mouth, however this only applies to voiced plosives as our interaction coefficients will help us understand if voiceless plosives behave differently. The <code>voicevcl</code> coefficient represents the difference between voiceless alveolar plosives ([t]) and voiced alveolar plosives ([d]). The difference is 77.83ms with a 95% credible interval of [76.21, 79.42] showing that voiceless plosives have a longer mean VOT. Because Place of Articulation is at the reference level for this coefficient, it can help us understand more about our second hypothesis about the effect of voicing. This large difference is consistent with the bimodal distributions observed in Figures 1, 2 and 3.</p>
+<p>The final two coefficients are interaction coefficients. <code>poabilabial:voicevcl</code> tells us the difference between voiced and voiceless plosives is 3.08ms smaller for bilabial plosives than alveolar plosives. The 95% credible interval is [-5.27, -0.81] . <code>poavelar:voicevcl</code> tells us that the difference between voiced and voiceless plosives is 6.06ms smaller for velar plosives than alveolar plosives. The 95% credible interval is [-8.29, -3.77]. As both 95% credible intervals for our interaction coefficients are below zero, there is evidence to suggest that the relationship between Place of Articulation and VOT differs depending on Voicing.</p>
+<p>Additionally, we calculated further summary measures and credible intervals of the model posteriors to support our hypotheses.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: posterior summary measures</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">fixef</span>(data_bm, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.9</span>, <span class="fl">0.15</span>, <span class="fl">0.85</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="dv">3</span>) <span class="sc">|&gt;</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"mean"</span>, <span class="st">"SD"</span>, <span class="st">"l-80%"</span>, <span class="st">"u-80%"</span>, <span class="st">"l-70%"</span>, <span class="st">"u-70%"</span>), <span class="at">caption =</span> <span class="st">"Posterior summary measures"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Posterior summary measures</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">SD</th>
+<th style="text-align: right;">l-80%</th>
+<th style="text-align: right;">u-80%</th>
+<th style="text-align: right;">l-70%</th>
+<th style="text-align: right;">u-70%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Intercept</td>
+<td style="text-align: right;">20.631</td>
+<td style="text-align: right;">0.565</td>
+<td style="text-align: right;">19.903</td>
+<td style="text-align: right;">21.348</td>
+<td style="text-align: right;">20.044</td>
+<td style="text-align: right;">21.220</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">poabilabial</td>
+<td style="text-align: right;">-6.817</td>
+<td style="text-align: right;">0.796</td>
+<td style="text-align: right;">-7.822</td>
+<td style="text-align: right;">-5.786</td>
+<td style="text-align: right;">-7.630</td>
+<td style="text-align: right;">-6.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">poavelar</td>
+<td style="text-align: right;">7.012</td>
+<td style="text-align: right;">0.805</td>
+<td style="text-align: right;">5.968</td>
+<td style="text-align: right;">8.031</td>
+<td style="text-align: right;">6.168</td>
+<td style="text-align: right;">7.849</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">voicevcl</td>
+<td style="text-align: right;">77.831</td>
+<td style="text-align: right;">0.823</td>
+<td style="text-align: right;">76.775</td>
+<td style="text-align: right;">78.854</td>
+<td style="text-align: right;">76.984</td>
+<td style="text-align: right;">78.682</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">poabilabial:voicevcl</td>
+<td style="text-align: right;">-3.081</td>
+<td style="text-align: right;">1.145</td>
+<td style="text-align: right;">-4.523</td>
+<td style="text-align: right;">-1.605</td>
+<td style="text-align: right;">-4.275</td>
+<td style="text-align: right;">-1.893</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">poavelar:voicevcl</td>
+<td style="text-align: right;">-6.064</td>
+<td style="text-align: right;">1.152</td>
+<td style="text-align: right;">-7.516</td>
+<td style="text-align: right;">-4.614</td>
+<td style="text-align: right;">-7.230</td>
+<td style="text-align: right;">-4.879</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Table 5 reports summary measures for VOT (mean, SD, 80% and 70% CrIs) of the posteriors of the regression coefficients.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: credible intervals</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">posterior_summary</span>(data_bm, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.9</span>))[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               Estimate Est.Error       Q10      Q90
+b_Intercept   20.630542 0.5650878 19.902790 21.34837
+b_poabilabial -6.816984 0.7964076 -7.821711 -5.78555</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">posterior_summary</span>(data_bm, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.95</span>))[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               Estimate Est.Error        Q5       Q95
+b_Intercept   20.630542 0.5650878 19.711426 21.544075
+b_poabilabial -6.816984 0.7964076 -8.089879 -5.459954</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">posterior_summary</span>(data_bm, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>               Estimate Est.Error      Q2.5     Q97.5
+b_Intercept   20.630542 0.5650878 19.507846 21.721391
+b_poabilabial -6.816984 0.7964076 -8.344049 -5.250091</code></pre>
+</div>
+</div>
+<p>Here we can see that across the confidence levels of 80%, 90% and 95%, the results show a clear and reliable difference between alveolar and bilabial consonants. Starting from 20.61 units (<code>b_Intercept</code>), bilabial consonants decrease by an average of 6.80 units (<code>b_poabilabial</code>). Even at a 95% credible interval (-8.37 to -5.21), the range stays completely zero, confirming that bilabials consistently yield lower values than alveolars.</p>
+<p>Following that, we began to extract the model draws and work with the epred values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: extracting draws</span></span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>data_bm_draws <span class="ot">&lt;-</span> <span class="fu">as_draws_df</span>(data_bm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: epred grid</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>epred_grid <span class="ot">&lt;-</span> <span class="fu">expand_grid</span>(</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">poa =</span> <span class="fu">c</span>(<span class="st">"alveolar"</span>, <span class="st">"bilabial"</span>, <span class="st">"velar"</span>),</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">voice =</span> <span class="fu">c</span>(<span class="st">"vcd"</span>, <span class="st">"vcl"</span>)</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(epred_grid, <span class="at">caption =</span> <span class="st">"Epred grid"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Epred grid</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">poa</th>
+<th style="text-align: left;">voice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcl</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bilabial</td>
+<td style="text-align: left;">vcd</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bilabial</td>
+<td style="text-align: left;">vcl</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcd</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcl</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Table 6 reports all the possible combinations of the two categorical predictors: Place of Articulation and Voice. This table prepares the combinations that will be used to calculate the model’s expected predictions using the <code>epred</code>() function.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: calculate posterior draws of expected values </span></span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>data_bm_epred <span class="ot">&lt;-</span> <span class="fu">epred_draws</span>(</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  data_bm,</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  epred_grid</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>((<span class="fu">head</span>(data_bm_epred,<span class="dv">10</span>)), <span class="at">caption =</span> <span class="st">"Posterior draws of expected values"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Posterior draws of expected values</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">poa</th>
+<th style="text-align: left;">voice</th>
+<th style="text-align: right;">.row</th>
+<th style="text-align: right;">.chain</th>
+<th style="text-align: right;">.iteration</th>
+<th style="text-align: right;">.draw</th>
+<th style="text-align: right;">.epred</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">20.85368</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20.63889</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20.57211</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20.43221</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">20.00311</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20.02694</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20.46685</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">20.33651</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">21.92053</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">21.60282</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Table 7 shows the posterior draws of the expected VOT values for each combination of Place of Articulation and Voicing. Each draw represents a possible predicted VOT value. It allows us to examine the posterior distribution and subsequently calculate posterior means and credible intervals for each condition.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: epred summaries</span></span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>epred_sum <span class="ot">&lt;-</span> epred_grid <span class="sc">|&gt;</span></span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_epred_draws</span>(data_bm) <span class="sc">|&gt;</span></span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(poa, voice) <span class="sc">|&gt;</span></span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mean_qi</span>(.epred)</span>
+<span id="cb40-7"><a href="#cb40-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-8"><a href="#cb40-8" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(epred_sum, <span class="at">caption =</span> <span class="st">"Epred Summaries"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Epred Summaries</caption>
+<colgroup>
+<col style="width: 13%">
+<col style="width: 8%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 14%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">poa</th>
+<th style="text-align: left;">voice</th>
+<th style="text-align: right;">.epred</th>
+<th style="text-align: right;">.lower</th>
+<th style="text-align: right;">.upper</th>
+<th style="text-align: right;">.width</th>
+<th style="text-align: left;">.point</th>
+<th style="text-align: left;">.interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">20.63054</td>
+<td style="text-align: right;">19.50785</td>
+<td style="text-align: right;">21.72139</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: left;">mean</td>
+<td style="text-align: left;">qi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">98.46124</td>
+<td style="text-align: right;">97.23744</td>
+<td style="text-align: right;">99.66931</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: left;">mean</td>
+<td style="text-align: left;">qi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bilabial</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">13.81356</td>
+<td style="text-align: right;">12.69692</td>
+<td style="text-align: right;">14.92219</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: left;">mean</td>
+<td style="text-align: left;">qi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bilabial</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">88.56287</td>
+<td style="text-align: right;">87.44404</td>
+<td style="text-align: right;">89.69016</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: left;">mean</td>
+<td style="text-align: left;">qi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">27.64267</td>
+<td style="text-align: right;">26.49030</td>
+<td style="text-align: right;">28.80272</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: left;">mean</td>
+<td style="text-align: left;">qi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">99.40952</td>
+<td style="text-align: right;">98.32384</td>
+<td style="text-align: right;">100.51120</td>
+<td style="text-align: right;">0.95</td>
+<td style="text-align: left;">mean</td>
+<td style="text-align: left;">qi</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Table 8 shows the summary measures of the epred values of the data_bm model. In this table, we can see that all voiceless plosives have a notably higher expected mean VOT.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: epred plot</span></span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>data_bm_epred <span class="sc">|&gt;</span> </span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(.epred, voice)) <span class="sc">+</span></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_halfeye</span>(</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">width=</span><span class="fl">0.95</span></span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="at">rows =</span> <span class="fu">vars</span>(poa), <span class="at">scales =</span> <span class="st">"free_x"</span>) <span class="sc">+</span></span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Mean VOT (ms)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Plot of mean VOT of epred values</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Here, in Figure 9 we have plotted the mean VOT of the epred values.</p>
+<p>However, this can be re-plotted in order to better display these values, as is done in Figure 10.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: epred plot 2</span></span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>data_bm_epred <span class="sc">|&gt;</span> </span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">poa =</span> <span class="fu">factor</span>(poa, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"velar"</span>, <span class="st">"alveolar"</span>, <span class="st">"bilabial"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> .epred, <span class="at">y =</span> poa)) <span class="sc">+</span></span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stat_halfeye</span>(</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.95</span></span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>voice, <span class="at">scales =</span> <span class="st">"free_x"</span>) <span class="sc">+</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Mean VOT (ms)"</span>,</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Place of Articulation"</span>,</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Place of Articulation"</span></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_legend</span>(<span class="at">reverse =</span> <span class="cn">TRUE</span>)) <span class="sc">+</span></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span></span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-29-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Re-plot of mean VOT of epred values</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>This figure shows more clearly the expected prediction values in a more accessible way than Figure 9. The Place of Articulation is ordered based on anatomy to better visualise the trend of VOT increasing towards the back of the mouht. The expected posterior distributions of voiced plosives (shown on the left panel) shows that the expected mean VOT increases as Place of Articulation trends towards velarity. This strengthens our assumptions about H1 as it is consistent across voiceless stops with no overlap. Voiced plosives (on the right panel) only show this same trend in bilabials. Alveolar and velar plosives have a large overlap which suggests a level of uncertainty regarding their expected mean VOTs. Importantly, each panel in Figure 10 uses a different scale on the x-axis, so their relative positions are not indicative of mean VOT. The overlap observed in the voiced plosives is expected as our interaction coefficient <span class="math inline">\(\beta_5\)</span> from the model summary shows that the relationship between Place of Articulation and VOT is affected by voicing. Furthermore, the expected mean VOT is considerably higher for voiceless plosives in line with H2.</p>
+<p>Voiceless stops exhibited substantially longer VOT values than voiced stops across all Places of Articulation, indicating a strong effect of voicing. Predicted VOT also increased from bilabial to alveolar to velar stops. However, the magnitude of the effect of <code>poa</code> varied according to <code>voice</code>. In the <code>voiced</code> condition, velars showed notably longer VOT than alveolars, while this difference was much smaller in the <code>voiceless</code> condition. This pattern is consistent with the negative interaction estimated in the regression model. The narrow posterior distributions indicate relatively precise estimates of the predicted means.</p>
+<p>We can examine this further by looking at the credible intervals of the VOT of the predicted posterior values.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: edpred credible intervals</span></span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>data_bm_epred_cri <span class="ot">&lt;-</span> data_bm_epred <span class="sc">|&gt;</span> </span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(poa, voice) <span class="sc">|&gt;</span></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">round</span>(<span class="fu">mean</span>(.epred), <span class="at">digits =</span> <span class="dv">3</span>),</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="fu">round</span>(<span class="fu">quantile2</span>(.epred, <span class="at">probs =</span> <span class="fl">0.025</span>), <span class="at">digits =</span> <span class="dv">3</span>),</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="fu">round</span>(<span class="fu">quantile2</span>(.epred, <span class="at">probs =</span> <span class="fl">0.975</span>), <span class="at">digits =</span> <span class="dv">3</span>),</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(data_bm_epred_cri, <span class="at">caption =</span> <span class="st">"Epred credible intervals"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Epred credible intervals</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">poa</th>
+<th style="text-align: left;">voice</th>
+<th style="text-align: right;">mean</th>
+<th style="text-align: right;">lower</th>
+<th style="text-align: right;">upper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">20.631</td>
+<td style="text-align: right;">19.508</td>
+<td style="text-align: right;">21.721</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alveolar</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">98.461</td>
+<td style="text-align: right;">97.237</td>
+<td style="text-align: right;">99.669</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bilabial</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">13.814</td>
+<td style="text-align: right;">12.697</td>
+<td style="text-align: right;">14.922</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bilabial</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">88.563</td>
+<td style="text-align: right;">87.444</td>
+<td style="text-align: right;">89.690</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcd</td>
+<td style="text-align: right;">27.643</td>
+<td style="text-align: right;">26.490</td>
+<td style="text-align: right;">28.803</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">velar</td>
+<td style="text-align: left;">vcl</td>
+<td style="text-align: right;">99.410</td>
+<td style="text-align: right;">98.324</td>
+<td style="text-align: right;">100.511</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Table 9 shows the estimated posterior means and 95% credible intervals (lower and upper) of a dependent variable, grouped by Place of Articulation and Voicing. Voiceless consonants show higher mean values than voiced consonants, whose mean VOTs are significantly lower. Within both Voicing categories, values increase progressively from bilabial to alveolar and velar places of articulation.</p>
+<p>We can plot these mean values with the credible interviews in order to visualise them.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: posterior plot 1</span></span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">conditional_effects</span>(data_bm, <span class="st">"poa:voice"</span>, <span class="at">method =</span> <span class="st">"posterior_linpred"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Posterior prediction plot of mean VOT (poa by voice)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Figure 11 reinforces the mean values previously calculated and provides a visualization of the rather small credible intervals (uncertainty). The largest effect observed was voicing. Across all Places of Articulation, voiceless stops exhibited substantially longer predicted VOT values than voiced stops, with differences of approximately 70-80 ms. Within the both the voiced and voiceless categories, predicted VOT increased from bilabials to alveolars and was highest for velars.</p>
+<p>To look more closely at the precise predicted VOT’s, we can re-plot this information. Figure 12 shows the means and credible intervals, however separated by Voicing in order to show a more appropriate scale on the y-axis.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: epred quantiles</span></span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>data_bm_epred_summary <span class="ot">&lt;-</span> data_bm_epred <span class="sc">|&gt;</span></span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(poa, voice) <span class="sc">|&gt;</span></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean =</span> <span class="fu">mean</span>(.epred),</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="fu">quantile</span>(.epred, <span class="fl">0.025</span>),</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="fu">quantile</span>(.epred, <span class="fl">0.975</span>),</span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="co">#|label: re-plot of posterior prediction plot of mean VOT</span></span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>data_bm_epred_summary <span class="sc">|&gt;</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> poa, <span class="at">y =</span> mean)) <span class="sc">+</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_linerange</span>(</span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="fl">1.2</span></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>voice, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb46-12"><a href="#cb46-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Place of Articulation"</span>,</span>
+<span id="cb46-13"><a href="#cb46-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Mean VOT (ms)"</span>,</span>
+<span id="cb46-14"><a href="#cb46-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">colour =</span> <span class="st">"Place of Articulation"</span></span>
+<span id="cb46-15"><a href="#cb46-15" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="submission_files/figure-html/unnamed-chunk-33-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Re-plot of posterior prediction plot of mean VOT (poa by voice)</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Here we can better observe the mean values. For the voiced phonemes: 13.8ms for bilabial, 20.6ms for alveolar and 27.7ms for velar. For voiceless phonemes: 88.6ms for bilabial, 98.5ms for alveolar and finally 99.4ms for velar.</p>
+</section>
+<section id="discussion" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="discussion"><span class="header-section-number">5</span> Discussion</h2>
+<p>Our research hypotheses were:</p>
+<p>H1: Bilabial word-initial plosives will have shorter VOT and that VOT will increase as the Place of Articulation moves backwards in the mouth from bilabial, alveolar to velar.</p>
+<p>H2: Voiceless word-initial plosives will have longer VOT than voiced.</p>
+<p>We conducted a secondary analysis on data from Chodroff &amp; Wilson (2017) using a Bayesian regression analysis. The original paper made use of frequentist linear regression and mixed-effects regression, whereas we implemented a Gaussian regression; including interaction terms for Place of Articulation and voicing. Additionally, our study did not investigate connected speech, speech rate or individual vowel properties. We aimed to estimate the magnitude and posterior uncertainty of the effects of Voicing, Place of Articulation and their interaction on Voice Onset Time. Our results are largely in line with the conclusions of the original analysis by Chodroff &amp; Wilson (2017).</p>
+<p>Regarding H1, our study exhibited that voiced plosives show a clear increasing trend of mean VOT in the order of bilabial, alveolar and velar. Voiceless plosives show a similar overall trend with a degree of uncertainty due to the overlap in estimated posterior distributions shown in Figures 9 and 10.</p>
+<p>Our analysis also agrees with the original findings of Chodroff &amp; Wilson (2017), regarding H2. Their descriptive statistics on VOT for each stop category shows that voiceless stops show a considerably longer mean VOT than voiced stops. This is consistent with our observation that the mean VOT for voiced stops was 20.7ms and voiceless stops were 95.3ms.</p>
+<p>Our observed differences are substantially larger when considering voicing than Place of Articulation. The difference in results with our Bayesian analysis does not indicate any substantial differences than with their mixed-effects regression as our analyses drew the same conclusions. Although the potential uncertainty regarding voiceless alveolar and velar plosive linear order would be an interesting area for further study.</p>
+</section>
+<section id="references" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="references"><span class="header-section-number">6</span> References</h2>
+<p>Abramson, A. S., &amp; Whalen, D. H. (2017). Voice Onset Time (VOT) at 50: Theoretical and practical issues in measuring voicing distinctions. Journal of Phonetics, 63, 75-86. 10.1016/j.wocn.2017.05.002</p>
+<p>Bürkner, P.-C. (2017). brms: An R package for Bayesian multilevel models using Stan. Journal of Statistical Software, 80(1), 1–28. https://doi.org/10.18637/jss.v080.i01</p>
+<p>Chen, C. Y. D., Liu, W. Y. W., &amp; Yeh, T. F .N. (2023). Factors affecting voice onset time in English stops: English proficiency, gender, place of articulation, and vowel context. Concentric: Studies in Linguistics, 49(2), 316-349. https://doi.org/10.1075/consl.22040.che</p>
+<p>Cho, T., &amp; Ladefoged, P. (1999). Variation and universals in VOT: Evidence from 18 languages. Journal of Phonetics, 27(2), 207-229. 10.1006/jpho.1999.0094</p>
+<p>Chodroff, E., &amp; Wilson, C. (2017). Structure in talker-specific phonetic realization: Covariation of stop consonant VOT in American English. Journal of Phonetics, 61, 30-47. 10.1016/j.wocn.2017.01.001</p>
+<p>Coretta, S. (2026). Quantitative data analysis for linguists in R (Version 2.5). https://stefanocoretta.github.io/qdal/</p>
+<p>Giegerich, H. J. (1992). English Phonology: An Introduction. Cambridge: Cambridge University Press.</p>
+<p>Lisker, L., &amp; Abramson, A. S. (1964). A Cross-Language Study of Voicing in Initial Stops: Acoustical Measurements. WORD, 20(3), 384–422. https://doi.org/10.1080/00437956.1964.11659830</p>
+<p>MacKay, I. R. A. (2023). Sounds of North American English. In Phonetics and Speech Science (pp.&nbsp;176–185). chapter, Cambridge: Cambridge University Press.</p>
+<p>Nearey, T. M., &amp; Rochet, B. L. (1994). Effects of place of articulation and vowel context on VOT production and perception for French and English stops. Journal of the International Phonetic Association, 24(1), 1–18. http://www.jstor.org/stable/44526152</p>
+<p>R Core Team. (2026). R: A language and environment for statistical computing (Version 4.5.2) [Computer software]. R Foundation for Statistical Computing. r-project.org</p>
+<p>Vasishth, S., Nicenboim, B., Beckman, M. E., Li, F., &amp; Kong, E. J. (2018). Bayesian data analysis in the phonetic sciences: A tutorial introduction. Journal of Phonetics, 71, 147-161 10.1016/j.wocn.2018.07.008</p>
+<p>Weismer, G. (1979). Sensitivity of voice-onset time (VOT) measures to certain segmental features in speech production. Journal of Phonetics, 7(2), 197-204. https://doi.org/10.1016/S0095-4470(19)31041-1.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
